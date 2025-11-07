@@ -145,6 +145,5 @@ logger.error("Failed to load file")
 
 > **Logging helps you understand what your code did, what went wrong, and when — both in real time and after the fact.**
 
----
-Link : https://chatgpt.com/s/t_690b3abcf6288191956576529808cac6
+
 ------------------------------------------------------------------------------------------
