@@ -1,0 +1,150 @@
+                                         Building ML Pipeline:
+
+
+STEP 1> Create a GitHub repo and clone it in local (Create ni_experiments folder , then add the notebook.ipynb(which consists of the experiments you did in colab or jupyter) ).
+        
+
+STEP 1.1. Once the visual studio code is started intitialse the virtual environment do the following:
+                      1.  # Create virtual env by : python3 -m venv "name of the env"
+                      2. # Activate it using: source "name of the env"/bin/activate
+                      3. # Install required packages example: pip install numpy pandas
+                      4. # Save dependencies by: pip freeze > requirements.txt
+
+STEP 2> Add src folder along with all components of ML PIPELINE (run them individually).
+
+data_ingestion.py, data_preprocessing.py, featr_eng.py, model_training.py, model_evaluation.py.
+
+this is where the modular coding comes transforming more of your code which you wrote in notebook.ipynb file with functions and classes if needed.
+
+
+
+STEP 3> Add data, models, reports directories to .gitignore file .
+
+ [
+# name of the environment created for this project so that git will ignore that folder
+# because that environment can be recreated using requirements.txt or environment.yml or conda_env.yml
+# so no need to track that environment folder.
+ml_pipe_venv 
+
+data
+models
+reports
+# since you are going to make the data models and reports knowns formally as artifacts to be tracked by dvc(bcs for instance 
+# a neural network model pickle file coould be in GB's so we dont want that heavy lifting to be done by GIT)
+#so you should tell the git to stop tracking and thats why you add that files in gitignore.
+
+]
+
+
+STEP 4> Now git add, commit, push.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+LOGGING MODULE CRASH COURSE:
+Perfect 👌 — here’s your **crystal-clear summary** of the **basics of Python’s logging module**, exactly what you need as a data scientist:
+
+---
+## 🧱 **1. What Logging Is**
+Logging = a smarter alternative to `print()`.
+It records what your program is doing — info, warnings, errors — and can save those messages to a file for debugging or tracking.
+
+---
+
+## 🧠 **2. Core Components**
+| Component     | Description                                         | Example                                                  |
+| ------------- | --------------------------------------------------- | -------------------------------------------------------- |
+| **Logger**    | The main object you use to write logs               | `logger = logging.getLogger('data_ingestion')`           |
+| **Handler**   | Decides *where* logs go (console, file, etc.)       | `StreamHandler()`, `FileHandler()`                       |
+| **Formatter** | Defines *how* logs look (timestamp, level, message) | `'%(asctime)s - %(name)s - %(levelname)s - %(message)s'` |
+| **Level**     | Defines *what importance* of messages to capture    | `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`          |
+---
+
+
+## 🎚️ **3. Logging Levels (from least → most severe)**
+| Level      | Use When                                  | Example                         |
+| ---------- | ----------------------------------------- | ------------------------------- |
+| `DEBUG`    | Detailed debugging info                   | Data shapes, intermediate steps |
+| `INFO`     | General progress messages                 | “Model training started”        |
+| `WARNING`  | Something unexpected, but code continues  | Missing values                  |
+| `ERROR`    | Code failed on something recoverable      | File not found                  |
+| `CRITICAL` | Serious failure — program cannot continue | Crash, memory issue             |
+---
+
+
+
+## ⚙️ **4. Basic Setup (most common pattern)**
+
+```python
+import logging, os
+
+os.makedirs('logs', exist_ok=True)
+
+logger = logging.getLogger('training')
+logger.setLevel(logging.DEBUG)
+
+# Handlers
+console = logging.StreamHandler()
+file = logging.FileHandler('logs/training.log')
+
+# Formatter
+formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+console.setFormatter(formatter)
+file.setFormatter(formatter)
+
+# Add handlers
+logger.addHandler(console)
+logger.addHandler(file)
+```
+
+Now you can log like this:
+
+```python
+logger.info("Started training")
+logger.debug(f"Dataset shape: {df.shape}")
+logger.warning("Missing values found")
+logger.error("Failed to load file")
+```
+
+---
+
+## 📁 **5. Where Logs Go**
+
+* **Console** → you see logs while running code.
+* **File** → logs are saved permanently in `logs/training.log`
+  → great for debugging later or keeping experiment records.
+
+---
+
+## **6. Best Practices for Data Scientists**
+
+* Always use `logging`, not `print()`.
+* Use **INFO** for progress updates, **DEBUG** for details.
+* Save logs in a `logs/` folder for each module (e.g., `data_ingestion.log`, `training.log`).
+* Use consistent formatters across scripts.
+* Don’t log too much — focus on what helps debug or track.
+
+---
+
+## 🔍 **7. Example Output**
+
+```
+2025-11-05 11:00:05 - data_ingestion - INFO - Data loaded successfully
+2025-11-05 11:00:06 - data_ingestion - DEBUG - Shape: (5572, 2)
+2025-11-05 11:00:07 - data_ingestion - WARNING - Missing 3 rows
+```
+
+---
+
+### 🏁 TL;DR — Logging in One Sentence:
+
+> **Logging helps you understand what your code did, what went wrong, and when — both in real time and after the fact.**
+
+---
+Link : https://chatgpt.com/s/t_690b3abcf6288191956576529808cac6
+------------------------------------------------------------------------------------------

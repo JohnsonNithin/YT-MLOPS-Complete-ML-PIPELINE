@@ -1,3 +1,22 @@
+# name of the environment created for this project so that git will ignore that folder
+# because that environment can be recreated using requirements.txt or environment.yml or conda_env.yml
+# so no need to track that environment folder.
+ml_pipe_venv 
+
+data
+models
+reports
+# since you are going to make the data models and reports knowns formally as artifacts to be tracked by dvc(bcs for instance 
+# a neural network model pickle file coould be in GB's so we dont want that heavy lifting to be done by GIT)
+#so you should tell the git to stop tracking and thats why you add that files in gitignore.
+
+
+#Ignoring this becasue it was from vikas bhai
+projectflow.txt 
+
+ni_params.yaml
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -56,7 +75,8 @@ cover/
 *.pot
 
 # Django stuff:
-*.log
+# dont want to track log files its for your convenience 
+*.log 
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
